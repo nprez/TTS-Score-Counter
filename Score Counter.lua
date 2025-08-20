@@ -8,12 +8,6 @@ function onload()
 end
 
 function tryObjectEnter(object)
-    local type = object.type
-    if type ~= "Card" and type ~= "CardCustom" and type ~= "Deck" and type ~= "DeckCustom" then
-        broadcastToAll('Only decks are allowed in the scoring tool.', {1,1,1})
-        return false
-    end
-    
     totalScore = totalScore + getScore(object)
     setScore(totalScore)
     return true
@@ -40,7 +34,7 @@ function getScore(obj)
     
     if obj.type == "Card" or obj.type == "CardCustom" then
         local desc = obj.getDescription()
-        if desc == nil then
+        if desc == nil or tonumber(desc) == nil then
             desc = "0"
         end
         return desc
@@ -48,8 +42,8 @@ function getScore(obj)
         local score = 0
         for index,card in ipairs(obj.getObjects()) do
             local desc = card.description
-            if desc ~= nil then
-                score = score + desc
+            if desc ~= nil and tonumber(desc) ~= nil then
+                score = score + tonumber(desc)
             end
         end
         
